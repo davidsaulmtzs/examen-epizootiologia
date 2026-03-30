@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Epizootiologia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF176 30%, #FFEE58 60%, #FDD835 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Flores decorativas */
+        .flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            font-size: 3rem;
+            animation: floatFlower 6s ease-in-out infinite;
+        }
+        .flower:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; font-size: 4rem; }
+        .flower:nth-child(2) { top: 15%; right: 5%; animation-delay: 1s; font-size: 3.5rem; }
+        .flower:nth-child(3) { top: 40%; left: 2%; animation-delay: 2s; }
+        .flower:nth-child(4) { top: 60%; right: 3%; animation-delay: 0.5s; font-size: 3.8rem; }
+        .flower:nth-child(5) { top: 80%; left: 5%; animation-delay: 1.5s; }
+        .flower:nth-child(6) { top: 25%; left: 50%; animation-delay: 3s; font-size: 2.5rem; }
+        .flower:nth-child(7) { bottom: 10%; right: 10%; animation-delay: 2.5s; font-size: 4.5rem; }
+        .flower:nth-child(8) { top: 70%; left: 40%; animation-delay: 4s; font-size: 2rem; }
+        .flower:nth-child(9) { top: 50%; right: 15%; animation-delay: 1.2s; font-size: 3.2rem; }
+        .flower:nth-child(10) { bottom: 5%; left: 25%; animation-delay: 3.5s; font-size: 2.8rem; }
+
+        @keyframes floatFlower {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #E65100;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #795548;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .search-container {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(180deg, #FFF176 0%, #FFF17600 100%);
+            padding: 15px 0 25px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(255,160,0,0.25);
+            padding: 5px 20px;
+            border: 3px solid #FFB300;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #FF8F00;
+            box-shadow: 0 4px 25px rgba(255,143,0,0.35);
+        }
+
+        .search-box svg {
+            width: 24px;
+            height: 24px;
+            fill: #FFB300;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 15px;
+            font-size: 1.05rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            color: #4E342E;
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #BCAAA4;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 2px solid #FFB300;
+            background: #fff;
+            color: #E65100;
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            background: #FFB300;
+            color: #fff;
+        }
+
+        .results-count {
+            text-align: center;
+            color: #795548;
+            font-weight: 600;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 40px;
+        }
+
+        .question-card {
+            background: #FFFDE7;
+            border-radius: 16px;
+            border: 2px solid #FFD54F;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(255,193,7,0.15);
+        }
+
+        .question-card:hover {
+            border-color: #FFB300;
+            box-shadow: 0 4px 16px rgba(255,160,0,0.25);
+            transform: translateY(-2px);
+        }
+
+        .question-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .exam-badge {
+            flex-shrink: 0;
+            background: #FF8F00;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+
+        .exam-badge.ex1 { background: #E65100; }
+        .exam-badge.ex2 { background: #F57F17; }
+        .exam-badge.ex3 { background: #FF8F00; }
+        .exam-badge.ex4 { background: #43A047; }
+
+        .question-number {
+            flex-shrink: 0;
+            background: #FFD54F;
+            color: #E65100;
+            font-weight: 700;
+            font-size: 0.8rem;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .question-text {
+            flex: 1;
+            color: #4E342E;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .question-card.open .answer-panel {
+            max-height: 300px;
+        }
+
+        .answer-content {
+            padding: 0 20px 18px;
+            border-top: 2px dashed #FFD54F;
+            margin: 0 15px;
+            padding-top: 14px;
+        }
+
+        .answer-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #FF8F00;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .answer-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2E7D32;
+            line-height: 1.4;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: #795548;
+        }
+
+        .no-results .emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .vine-divider {
+            text-align: center;
+            color: #A5D6A7;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            margin: 5px 0;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .question-header { padding: 12px 14px; gap: 8px; }
+            .question-text { font-size: 0.88rem; }
+            .answer-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flores flotantes decorativas -->
+    <div class="flower">🌸</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌷</div>
+    <div class="flower">🌸</div>
+    <div class="flower">🌼</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌻</div>
+    <div class="flower">🌷</div>
+
+    <div class="container">
+        <header>
+            <h1>🌸 Examen Epizootiologia 🌸</h1>
+            <p>Banco de Preguntas y Respuestas Correctas</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="searchInput" placeholder="Buscar por palabra clave..." autocomplete="off">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">Todos</button>
+                <button class="filter-tab" data-filter="1">Examen 1</button>
+                <button class="filter-tab" data-filter="2">Examen 2</button>
+                <button class="filter-tab" data-filter="3">Examen 3</button>
+                <button class="filter-tab" data-filter="4">Examen 4</button>
+            </div>
+        </div>
+
+        <div class="results-count" id="resultsCount"></div>
+        <div class="questions-list" id="questionsList"></div>
+    </div>
+
+<script>
+const examData = [
+    // ===================== EXAMEN 1 =====================
+    {exam:1, num:1, q:"Enfermedad causada por un Pestivirus que afecta unicamente a cerdos domesticos y jabalies, algunos signos clinicos son fiebre, conjuntivitis, constipacion seguida de diarrea y cianosis en la piel.", a:"Fiebre porcina clasica"},
+    {exam:1, num:2, q:"Enfermedad causada por un virus del genero Orbivirus de la familia Reoviridae, la transmision por contacto directo entre un animal enfermo y uno susceptible no es importante.", a:"Lengua azul"},
+    {exam:1, num:3, q:"En un animal con fiebre aftosa, los niveles mas elevados del virus se encuentran en:", a:"Liquido vesicular"},
+    {exam:1, num:4, q:"Enfermedad altamente contagiosa que se caracteriza por provocar fiebre, rinorrea, diarrea y cianosis, principalmente en orejas, abdomen y muslos.", a:"Peste porcina africana"},
+    {exam:1, num:5, q:"Su importancia radica en que sus signos clinicos son similares a los de la fiebre aftosa.", a:"Infeccion por senecavirus"},
+    {exam:1, num:6, q:"Enfermedad que no provoca lesiones en organos internos, se limita a generar vesiculas y erosiones principalmente en las patas y ocasionalmente en nariz, labios, lengua y pezones.", a:"Enfermedad vesicular del cerdo"},
+    {exam:1, num:7, q:"Enfermedad contagiosa, reumatogenica y mortal, caracterizada por provocar conjuntivitis, sinusitis y laringotraqueitis en aves.", a:"Enfermedad de Newcastle (forma velogenica)"},
+    {exam:1, num:8, q:"Enfermedad altamente contagiosa que afecta a diversas especies animales, aunque los cerdos son especialmente susceptibles al ser los hospedadores naturales y unica fuente del virus.", a:"Enfermedad de Aujeszky"},
+    {exam:1, num:9, q:"Enfermedad contagiosa que afecta a diversas especies, los cerdos son los hospedadores naturales. Se transmite por contacto directo y provoca signos respiratorios y neurologicos.", a:"Enfermedad de Aujeszky"},
+    {exam:1, num:10, q:"La clasificacion del virus de la influenza aviar de acuerdo a las caracteristicas geneticas del virus y la gravedad de los signos clinicos se clasifica como:", a:"Alta Patogenicidad y Baja Patogenicidad"},
+    {exam:1, num:11, q:"La infeccion por senecavirus afecta a los:", a:"Porcinos"},
+    {exam:1, num:12, q:"Enfermedad identificada por primera vez en 1998 en Negeri Sembilan, Malasia, su agente etiologico esta estrechamente relacionado con el virus Hendra.", a:"Infeccion por el virus Nipah"},
+    {exam:1, num:13, q:"Enfermedad altamente contagiosa que se caracteriza por provocar fiebre, conjuntivitis, erosiones en mucosa oral, diarrea y alta mortalidad en pequenos rumiantes.", a:"Peste de los pequenos rumiantes"},
+    {exam:1, num:14, q:"En la especie porcina, la peste porcina clasica puede manifestar las siguientes cuatro formas clinicas: aguda, subaguda, cronica y atipica.", a:"Todas son correctas"},
+    {exam:1, num:15, q:"En la especie porcina, las lesiones de la peste porcina clasica incluyen hemorragias, lesiones en tonsilas, bazo, rinon e intestino.", a:"Todas son correctas"},
+    {exam:1, num:16, q:"Enfermedad altamente contagiosa, transmitida por artropodos, que afecta a los equidos, caracterizada por provocar signos respiratorios y cardiacos graves.", a:"Peste equina africana"},
+    {exam:1, num:17, q:"Enfermedad causada por un virus del genero Orbivirus de la familia Reoviridae que afecta a rumiantes, transmitida por mosquitos del genero Culicoides.", a:"Lengua azul"},
+    {exam:1, num:18, q:"Enfermedad degenerativa que afecta a las articulaciones, se caracteriza por generar opacidad corneal, descarga mucopurulenta profusa, ulceras y diarrea en los animales afectados.", a:"Fiebre catarral maligna"},
+    {exam:1, num:19, q:"Se caracteriza por provocar alteraciones en el sistema nervioso central, sin generar respuesta inmunologica ni lesiones macroscopicas en los animales afectados.", a:"Encefalopatia espongiforme bovina"},
+    {exam:1, num:20, q:"Enfermedad no contagiosa, a la necropsia se puede encontrar fluido espumoso en la traquea, edema pulmonar, hidrotorax e hidropericardio.", a:"Peste equina africana"},
+    {exam:1, num:21, q:"Enfermedad zoonotica, a la necropsia del animal se puede observar inflamacion del encefalo y hemorragias equimoticas debidas a traumas antemortem.", a:"Encefalitis equina del oeste"},
+    {exam:1, num:22, q:"A la necropsia se puede encontrar exceso de liquido pleural, pericardico y peritoneal, hemorragias en ganglios linfaticos y rinones, asi como esplenomegalia congestiva.", a:"Peste porcina africana"},
+    {exam:1, num:23, q:"Causada por el Capripoxvirus, a la necropsia se pueden encontrar papulas o ulceras en lengua, paladar, traquea y esofago.", a:"Viruela ovina y viruela caprina"},
+    {exam:1, num:24, q:"Causada por la bacteria Mycoplasma mycoides subespecie mycoides biotipo de colonia pequena.", a:"Perineumonia contagiosa bovina"},
+    {exam:1, num:25, q:"La miasis por gusano barrenador es una infestacion producida por larvas de las moscas pertenecientes a la familia:", a:"Calliphoridae"},
+    {exam:1, num:26, q:"Enfermedad que se presento un brote en el ano 1994, se erradico con un costo estimado de 10 millones de dolares.", a:"Enfermedad hemorragica de los conejos"},
+    {exam:1, num:27, q:"Enfermedad que provoca en los animales disminucion de la vision, cambios en su comportamiento, incoordinacion al caminar y ocasionalmente la muerte.", a:"Encefalitis equina del este"},
+    {exam:1, num:28, q:"Enfermedad que no se considera de importancia para la salud publica, ya que el agente etiologico no afecta a los humanos.", a:"Enfermedad vesicular del cerdo"},
+    {exam:1, num:29, q:"Los animales afectados por la encefalopatia espongiforme bovina presentaran deterioro de su condicion corporal, asi como:", a:"Alteraciones en su comportamiento, sensibilidad y motricidad"},
+    {exam:1, num:30, q:"Enfermedad que afecta principalmente a cerdos y humanos, aunque tambien se han reportado casos de poca importancia en caballos, cabras, perros y gatos.", a:"Infeccion por el virus Nipah"},
+
+    // ===================== EXAMEN 2 =====================
+    {exam:2, num:1, q:"El principal mecanismo de transmision del virus de la lengua azul es mediante:", a:"Diptero del genero Culicoides"},
+    {exam:2, num:2, q:"Enfermedad causada por virus del genero Macavirus de la familia Herpesviridae, se considera que nus, ovejas y cabras son los principales portadores del virus en forma asintomatica.", a:"Fiebre catarral maligna"},
+    {exam:2, num:3, q:"Enfermedad contagiosa que afecta a los artiodactilos, se caracteriza por generar opacidad corneal, descarga mucopurulenta profusa, ulceras y diarrea en los animales afectados.", a:"Fiebre catarral maligna"},
+    {exam:2, num:4, q:"Enfermedad causada por un virus de la familia Picornaviridae que causo brotes en paises europeos y asiaticos, probablemente ha sido erradicada.", a:"Enfermedad vesicular del cerdo"},
+    {exam:2, num:5, q:"En los animales infectados, el virus se encuentra en fluido nasal, orina y heces, aunque los niveles mas elevados se encuentran en higado, bazo y sangre.", a:"Enfermedad hemorragica de los conejos"},
+    {exam:2, num:6, q:"El agente etiologico que causa la enfermedad vesicular del cerdo es un virus del genero:", a:"Enterovirus"},
+    {exam:2, num:7, q:"Enfermedad no contagiosa, a la necropsia se puede encontrar fluido espumoso en la traquea, edema pulmonar, hidrotorax e hidropericardio.", a:"Peste equina africana"},
+    {exam:2, num:8, q:"El patotipo mesogenico del virus de la enfermedad de Newcastle desarrolla en las aves susceptibles:", a:"Infeccion respiratoria y neurologica con baja mortalidad"},
+    {exam:2, num:9, q:"Enfermedad zoonotica, a la necropsia del animal se puede observar inflamacion del encefalo y hemorragias equimoticas debidas a traumas antemortem.", a:"Encefalitis equina del oeste"},
+    {exam:2, num:10, q:"En su forma hiperaguda los animales afectados desarrollan fiebre, producen chillidos terminales, colapsan y mueren subitamente de 12 a 36 horas del inicio de la fiebre.", a:"Enfermedad hemorragica de los conejos"},
+    {exam:2, num:11, q:"Para confirmar o descartar la presencia de una miasis por gusano barrenador se debe realizar:", a:"Identificacion morfologica"},
+    {exam:2, num:12, q:"Enfermedad zoonotica de distribucion mundial, provoca en los equinos cambios en su comportamiento y ocasionalmente la muerte.", a:"Virus del oeste del Nilo"},
+    {exam:2, num:13, q:"Los serotipos del virus de la fiebre aftosa son:", a:"A, O, C, SAT 1, SAT 2, SAT 3 y Asia 1"},
+    {exam:2, num:14, q:"Enfermedad que provoca en animales jovenes lo que se conoce como 'corazon atigrado'.", a:"Fiebre aftosa"},
+    {exam:2, num:15, q:"Enfermedad zoonotica transmitida por artropodos, se caracteriza por provocar abortos y alta mortalidad de animales recien nacidos.", a:"Fiebre del valle del Rift"},
+    {exam:2, num:16, q:"De acuerdo a las caracteristicas geneticas del virus y a la gravedad de los signos clinicos provocados en las aves susceptibles, el virus de la influenza aviar se clasifica como:", a:"Alta Patogenicidad y Baja Patogenicidad"},
+    {exam:2, num:17, q:"Enfermedad identificada por primera vez en 1998 en Negeri Sembilan, Malasia, su agente etiologico esta estrechamente relacionado con el virus Hendra.", a:"Infeccion por el virus Nipah"},
+    {exam:2, num:18, q:"Enfermedad que no provoca lesiones en organos internos, se limita a generar vesiculas y erosiones principalmente en las patas y ocasionalmente en nariz, labios, lengua y pezones.", a:"Enfermedad vesicular del cerdo"},
+    {exam:2, num:19, q:"La peste de los pequenos rumiantes se caracteriza por generar en los ovinos y caprinos:", a:"Todas son correctas (polipnea, disnea, tos; secrecion ocular y nasal; erosiones en labios, encia, rodete dentario, paladar y lengua; diarrea profusa acuosa, sanguinolenta y fetida)"},
+    {exam:2, num:20, q:"Enfermedad que no se considera de importancia para la salud publica, ya que el agente etiologico no afecta a los humanos.", a:"Enfermedad vesicular del cerdo"},
+    {exam:2, num:21, q:"La infeccion por senecavirus afecta a los:", a:"Porcinos"},
+    {exam:2, num:22, q:"No existe mortalidad asociada a esta enfermedad, los animales se recuperan completamente de 2 a 3 semanas despues de la aparicion de los signos clinicos.", a:"Enfermedad vesicular del cerdo"},
+    {exam:2, num:23, q:"Causada por el Capripoxvirus, a la necropsia se pueden encontrar papulas o ulceras en lengua, paladar, traquea y esofago.", a:"Viruela ovina y viruela caprina"},
+    {exam:2, num:24, q:"En un animal con fiebre aftosa, los niveles mas elevados del virus se encuentran en:", a:"Liquido vesicular"},
+    {exam:2, num:25, q:"Enfermedad altamente contagiosa que se caracteriza por provocar fiebre, rinorrea, diarrea y cianosis, principalmente en orejas, abdomen y muslos.", a:"Peste porcina africana"},
+    {exam:2, num:26, q:"Enfermedad que afecta principalmente a ovinos y ocasionalmente a caprinos, se caracteriza por provocar cambios en el comportamiento, incoordinacion, prurito intenso y muerte.", a:"Scrapie"},
+    {exam:2, num:27, q:"Enfermedad altamente contagiosa que afecta principalmente a ovinos y caprinos, caracterizada por provocar secrecion oculonasal, erosiones en la mucosa bucal y diarrea profusa acuosa.", a:"Peste de los pequenos rumiantes"},
+    {exam:2, num:28, q:"Generada por un Orbivirus, en su forma hiperaguda el animal presenta disnea, extiende la cabeza y suda profusamente, excreta espuma por la nariz y muere en aproximadamente 2 horas.", a:"Peste equina africana"},
+    {exam:2, num:29, q:"Enfermedad que afecta principalmente a cerdos y humanos, aunque tambien se han reportado casos de poca importancia en caballos, cabras, perros y gatos.", a:"Infeccion por el virus Nipah"},
+    {exam:2, num:30, q:"Se caracteriza por provocar alteraciones en el sistema nervioso central, sin generar respuesta inmunologica ni lesiones macroscopicas en los animales afectados.", a:"Encefalopatia espongiforme bovina"},
+
+    // ===================== EXAMEN 3 =====================
+    {exam:3, num:1, q:"La miasis por gusano barrenador es una infestacion producida por larvas de las moscas pertenecientes a la familia:", a:"Calliphoridae"},
+    {exam:3, num:2, q:"No existe mortalidad asociada a esta enfermedad, los animales se recuperan completamente de 2 a 3 semanas despues de la aparicion de los signos clinicos.", a:"Enfermedad vesicular del cerdo"},
+    {exam:3, num:3, q:"Enfermedad que afecta principalmente a cerdos y humanos, aunque tambien se han reportado casos de poca importancia en caballos, cabras, perros y gatos.", a:"Infeccion por el virus Nipah"},
+    {exam:3, num:4, q:"El agente etiologico que causa la enfermedad vesicular del cerdo es un virus del genero:", a:"Enterovirus"},
+    {exam:3, num:5, q:"Enfermedad zoonotica, a la necropsia del animal se puede observar inflamacion del encefalo y hemorragias equimoticas debidas a traumas antemortem.", a:"Encefalitis equina del oeste"},
+    {exam:3, num:6, q:"Ademas de fiebre, depresion y falta de apetito, la influenza aviar de alta patogenicidad puede provocar en las aves de corral:", a:"Todas son correctas (secrecion nasal sanguinolenta; diarrea acuosa profusa de color verde-blanquecina; cianosis y edema en cresta y barbilla; disminucion de la produccion de huevo)"},
+    {exam:3, num:7, q:"Enfermedad provocada por un Varicellovirus, se caracteriza por generar alteraciones en el sistema nervioso central de los animales afectados.", a:"Enfermedad de Aujeszky"},
+    {exam:3, num:8, q:"A la necropsia se puede encontrar edema subcutaneo en cabeza y cuello, traqueitis hemorragica, petequias en el epicardio y hemorragias intestinales.", a:"Influenza aviar de alta patogenicidad"},
+    {exam:3, num:9, q:"Enfermedad que no provoca lesiones en organos internos, se limita a generar vesiculas y erosiones principalmente en las patas y ocasionalmente en nariz, labios, lengua y pezones.", a:"Enfermedad vesicular del cerdo"},
+    {exam:3, num:10, q:"Enfermedad no contagiosa cuyo mecanismo de transmision es a traves del consumo de alimento contaminado con el agente causal.", a:"Encefalopatia espongiforme bovina"},
+    {exam:3, num:11, q:"Enfermedad que provoca en los animales disminucion de la vision, cambios en su comportamiento, incoordinacion al caminar y ocasionalmente la muerte.", a:"Encefalitis equina del este"},
+    {exam:3, num:12, q:"Enfermedad que afecta principalmente a ovinos y ocasionalmente a caprinos, se caracteriza por provocar cambios en el comportamiento, incoordinacion, prurito intenso y muerte.", a:"Scrapie"},
+    {exam:3, num:13, q:"Enfermedad zoonotica causada por el virus del genero Phlebovirus de la familia Bunyaviridae, se registro por primera vez en el valle del Rift.", a:"Fiebre del valle del Rift"},
+    {exam:3, num:14, q:"Son enfermedades transmitidas por artropodos:", a:"Todas son correctas (lengua azul, fiebre del valle del Rift, peste equina africana; encefalitis equina del este, encefalitis equina del oeste y encefalitis equina venezolana; encefalitis equina del este, encefalitis equina del oeste y virus del oeste del Nilo)"},
+    {exam:3, num:15, q:"Causada por el Capripoxvirus, a la necropsia se pueden encontrar papulas o ulceras en lengua, paladar, traquea y esofago.", a:"Viruela ovina y viruela caprina"},
+    {exam:3, num:16, q:"En un animal con fiebre aftosa, los niveles mas elevados del virus se encuentran en:", a:"Liquido vesicular"},
+    {exam:3, num:17, q:"A la necropsia se puede encontrar exceso de liquido pleural, pericardico y peritoneal, hemorragias en los ganglios linfaticos y en los rinones, asi como esplenomegalia congestiva.", a:"Peste porcina africana"},
+    {exam:3, num:18, q:"La distribucion geografica de la mosca Chrysomya bezziana se encuentra delimitada entre los:", a:"Paises del hemisferio oriental"},
+    {exam:3, num:19, q:"Con base en las investigaciones sobre la encefalopatia espongiforme bovina, se sabe que el agente causal se aloja principalmente en el:", a:"Tejido nervioso"},
+    {exam:3, num:20, q:"Enfermedad altamente contagiosa que afecta a diversas especies animales, aunque los cerdos son especialmente susceptibles al ser los hospedadores naturales y unica fuente del virus.", a:"Enfermedad de Aujeszky"},
+    {exam:3, num:21, q:"Enfermedad altamente contagiosa que se caracteriza por provocar fiebre, conjuntivitis, diarrea y cianosis, principalmente en orejas, abdomen y muslos.", a:"Fiebre porcina clasica"},
+    {exam:3, num:22, q:"Los animales afectados por la encefalopatia espongiforme bovina presentaran deterioro de su condicion corporal, asi como:", a:"Alteraciones en su comportamiento, sensibilidad y motricidad"},
+    {exam:3, num:23, q:"Enfermedad transmitida por artropodos, ocasionalmente provoca vesiculas o erosiones en la cavidad oral y nasal de los animales afectados.", a:"Lengua azul"},
+    {exam:3, num:24, q:"Enfermedad causada por un virus del genero Lagovirus de la familia Caliciviridae, el cual posee 3 subtipos geneticos y antigenicamente distintos.", a:"Enfermedad hemorragica de los conejos"},
+    {exam:3, num:25, q:"Provocada por un microorganismo carente de pared celular, causa descarga nasal mucopurulenta, tos, disnea y polipnea, lo que provoca que el animal adopte una posicion ortopneica.", a:"Perineumonia contagiosa bovina"},
+    {exam:3, num:26, q:"Su importancia radica en que sus signos clinicos son similares a los de la fiebre aftosa.", a:"Infeccion por senecavirus"},
+    {exam:3, num:27, q:"El principal mecanismo de transmision del virus de la lengua azul es mediante:", a:"Diptero del genero Culicoides"},
+    {exam:3, num:28, q:"Son signos clinicos que pueden generar las encefalitis equinas:", a:"Todas son correctas (fiebre, depresion, falta de apetito y somnolencia; disminucion de la vision e hipersensibilidad; cambios en su comportamiento e incoordinacion; paralisis facial y paralisis de las extremidades)"},
+    {exam:3, num:29, q:"Se caracteriza por provocar prurito intenso, lo que genera lesiones cutaneas localizadas auto-infligidas.", a:"Scrapie"},
+    {exam:3, num:30, q:"Hasta el momento, solo se ha comprobado su transmision por contacto directo entre un animal enfermo y uno susceptible.", a:"Capripoxvirus"},
+
+    // ===================== EXAMEN 4 =====================
+    {exam:4, num:1, q:"Enfermedad que provoca temblores, ataxia, incoordinacion, convulsiones y opistotomos, asi como estornudos, tos, secrecion nasal y disnea.", a:"Enfermedad de Aujeszky"},
+    {exam:4, num:2, q:"El principal mecanismo de transmision del virus de la lengua azul es mediante:", a:"Diptero del genero Culicoides"},
+    {exam:4, num:3, q:"Los animales afectados por la fiebre porcina clasica pueden manifestar falta de apetito, incoordinacion, debilidad, amontonamiento y:", a:"Todas son correctas (Conjuntivitis, cianosis en la piel, constipacion intestinal seguida de diarrea, y convulsiones)"},
+    {exam:4, num:4, q:"Enfermedad que afecta principalmente a ovinos y ocasionalmente a caprinos, se caracteriza por provocar cambios en el comportamiento, incoordinacion, prurito intenso y muerte.", a:"Scrapie"},
+    {exam:4, num:5, q:"Enfermedad altamente contagiosa que afecta principalmente a ovinos y caprinos, caracterizada por provocar secrecion oculonasal, erosiones en la mucosa bucal y diarrea profusa acuosa.", a:"Peste de los pequenos rumiantes"},
+    {exam:4, num:6, q:"Ademas de fiebre, depresion y falta de apetito, la influenza aviar de alta patogenicidad puede provocar en las aves de corral:", a:"Todas son correctas (Secrecion nasal sanguinolenta, diarrea acuosa profusa verde-blanquecina, cianosis y edema en cresta y barbilla, y disminucion de la produccion de huevo)"},
+    {exam:4, num:7, q:"Para confirmar o descartar la presencia de la encefalopatia espongiforme bovina, es necesario obtener de un animal sospechoso:", a:"Tallo cerebral"},
+    {exam:4, num:8, q:"La miasis por gusano barrenador es una infestacion producida por larvas de las moscas pertenecientes a la familia:", a:"Calliphoridae"},
+    {exam:4, num:9, q:"A la necropsia se puede encontrar exceso de liquido pleural, pericardico y peritoneal, hemorragias en los ganglios linfaticos y en los rinones, asi como esplenomegalia congestiva.", a:"Peste porcina africana"},
+    {exam:4, num:10, q:"Su importancia radica en que sus signos clinicos son similares a los de la fiebre aftosa.", a:"Infeccion por senecavirus"},
+    {exam:4, num:11, q:"Un importante mecanismo de transmision del virus de la peste porcina africana es mediante:", a:"Garrapata del genero Ornithodoros"},
+    {exam:4, num:12, q:"Son signos clinicos que pueden generar las encefalitis equinas:", a:"Todas son correctas (Fiebre, disminucion de la vision, cambios de comportamiento, paralisis, etc.)"},
+    {exam:4, num:13, q:"Enfermedad que provoca en los animales disminucion de la vision, cambios en su comportamiento, incoordinacion al caminar y ocasionalmente la muerte.", a:"Encefalitis equina del este"},
+    {exam:4, num:14, q:"Enfermedad que afecta principalmente a cerdos y humanos, aunque tambien se han reportado casos de poca importancia en caballos, cabras, perros y gatos.", a:"Infeccion por el virus Nipah"},
+    {exam:4, num:15, q:"Enfermedad causada por un virus de la familia Picornaviridae que causo brotes en paises europeos y asiaticos, probablemente ha sido erradicada del mundo.", a:"Enfermedad vesicular del cerdo"},
+    {exam:4, num:16, q:"La peste porcina africana provoca fiebre, asi como otros signos clinicos similares a la:", a:"Fiebre porcina clasica"},
+    {exam:4, num:17, q:"Enfermedad identificada por primera vez en 1998 en Negeri Sembilan, Malasia, su agente etiologico esta estrechamente relacionado con el virus Hendra.", a:"Infeccion por el virus Nipah"},
+    {exam:4, num:18, q:"Enfermedad zoonotica causada por el virus del genero Phlebovirus de la familia Bunyaviridae, se registro por primera vez en 1931 en Kenia.", a:"Fiebre del valle del Rift"},
+    {exam:4, num:19, q:"Enfermedad zoonotica de distribucion mundial, provoca en los equinos cambios en su comportamiento y ocasionalmente la muerte.", a:"Virus del oeste del Nilo"},
+    {exam:4, num:20, q:"Enfermedad que puede presentarse de forma pulmonar, cardiaca, mixta o febril.", a:"Peste equina africana"},
+    {exam:4, num:21, q:"La peste de los pequenos rumiantes se caracteriza por generar en los ovinos y caprinos:", a:"Todas son correctas (Polipnea, secrecion mucopurulenta, erosiones y diarrea acuosa)"},
+    {exam:4, num:22, q:"Hasta el momento, solo se ha comprobado su transmision por contacto directo entre un animal enfermo y uno susceptible.", a:"Senecavirus"},
+    {exam:4, num:23, q:"A la necropsia se puede encontrar edema subcutaneo en cabeza y cuello, traqueitis hemorragica, petequias en el epicardio y hemorragias intestinales.", a:"Influenza aviar de alta patogenicidad"},
+    {exam:4, num:24, q:"Enfermedad transmitida por artropodos, ocasionalmente provoca vesiculas o erosiones en la cavidad oral y nasal de los animales afectados.", a:"Lengua azul"},
+    {exam:4, num:25, q:"Generada por un Orbivirus, en su forma hiperaguda el animal presenta disnea, extiende la cabeza y suda profusamente, excreta espuma por la nariz y muere en aproximadamente 2 horas.", a:"Peste equina africana"},
+    {exam:4, num:26, q:"Enfermedad no contagiosa cuyo mecanismo de transmision es a traves del consumo de alimento contaminado con el agente causal.", a:"Encefalopatia espongiforme bovina"},
+    {exam:4, num:27, q:"Causada por el Capripoxvirus, a la necropsia se pueden encontrar papulas o ulceras en lengua, paladar, traquea y esofago.", a:"Viruela ovina y viruela caprina"},
+    {exam:4, num:28, q:"Enfermedad causada por un virus del genero Lagovirus de la familia Caliciviridae, el cual posee 3 subtipos genetica y antigenicamente distintos.", a:"Enfermedad hemorragica de los conejos"},
+    {exam:4, num:29, q:"Con base en las investigaciones sobre la encefalopatia espongiforme bovina, se sabe que el agente causal se aloja principalmente en el:", a:"Tejido nervioso (Cerebro, retina, medula espinal)"},
+];
+
+// Normalize text for search
+function normalize(text) {
+    return text.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ");
+}
+
+let activeFilter = 'all';
+
+function renderQuestions() {
+    const searchTerm = normalize(document.getElementById('searchInput').value.trim());
+    const list = document.getElementById('questionsList');
+    const countEl = document.getElementById('resultsCount');
+
+    let filtered = examData;
+
+    if (activeFilter !== 'all') {
+        filtered = filtered.filter(item => item.exam === parseInt(activeFilter));
+    }
+
+    if (searchTerm.length > 0) {
+        const words = searchTerm.split(/\s+/).filter(w => w.length > 0);
+        filtered = filtered.filter(item => {
+            const text = normalize(item.q + " " + item.a);
+            return words.every(word => text.includes(word));
+        });
+    }
+
+    countEl.textContent = `${filtered.length} pregunta${filtered.length !== 1 ? 's' : ''} encontrada${filtered.length !== 1 ? 's' : ''}`;
+
+    if (filtered.length === 0) {
+        list.innerHTML = `<div class="no-results"><div class="emoji">🌻</div><p>No se encontraron preguntas con esas palabras.</p><p>Intenta con otros terminos.</p></div>`;
+        return;
+    }
+
+    list.innerHTML = filtered.map(item => `
+        <div class="question-card" onclick="this.classList.toggle('open')">
+            <div class="question-header">
+                <span class="exam-badge ex${item.exam}">Ex ${item.exam}</span>
+                <span class="question-number">${item.num}</span>
+                <span class="question-text">${highlightText(item.q, searchTerm)}</span>
+            </div>
+            <div class="answer-panel">
+                <div class="answer-content">
+                    <div class="answer-label">Respuesta correcta</div>
+                    <div class="answer-text">${highlightText(item.a, searchTerm)}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function highlightText(text, searchTerm) {
+    if (!searchTerm) return text;
+    const words = searchTerm.split(/\s+/).filter(w => w.length > 1);
+    if (words.length === 0) return text;
+
+    let result = text;
+    words.forEach(word => {
+        const regex = new RegExp(`(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        result = result.replace(regex, '<mark style="background:#FFD54F;padding:1px 2px;border-radius:3px;">$1</mark>');
+    });
+    return result;
+}
+
+// Filter tabs
+document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        renderQuestions();
+    });
+});
+
+// Search input
+document.getElementById('searchInput').addEventListener('input', renderQuestions);
+
+// Initial render
+renderQuestions();
+</script>
+</body>
+</html>
